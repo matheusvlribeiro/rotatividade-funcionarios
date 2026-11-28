@@ -57,6 +57,7 @@ dados e deve ser considerado ao interpretar os resultados.
 Com Python 3.12:
 
 ```bash
-pip install pandas jupyter
-jupyter notebook scripts/01-baseline_calculo.ipynb
+pip install -r requirements.txt
 ```
+
+Depois, abra `scripts/01-baseline_calculo.ipynb` no VS Code ou no Jupyter e execute as células.
