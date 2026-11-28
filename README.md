@@ -22,11 +22,25 @@ O custo de cada saída é uma premissa: 40%, 100% ou 200% do salário anual, con
 Nas simulações de retorno, o *recall* define o tamanho da economia, enquanto a *precision*, a taxa de
 retenção do RH e o custo de cada ação definem o ROI.
 
+## Qualidade dos dados: principais achados
+
+A análise das colunas usa somente o treino (1.320 linhas), separado do teste de forma estratificada.
+
+- **Não há valores vazios**, mas há valores suspeitos, como zero em notas de satisfação e no nível do
+  cargo, ou mais anos de empresa do que de carreira.
+- **194 das 396 saídas (49%)** têm ao menos um valor ou uma inconsistência que não aparece em ninguém
+  que ficou. Um modelo pode aprender esse atalho e parecer melhor do que é.
+- **Candidatas mais promissoras**, desconsiderando essas linhas: hora extra, cargo, estado civil,
+  salário, nível do cargo, idade, tempo de carreira, de casa, de função e com o gestor, e opções de
+  ações. Várias delas são correlacionadas entre si.
+- **O custo por saída é muito assimétrico** (base completa): a média é de US$ 46.195, a mediana de US$ 16.166.
+  Isso muda a conta de quando vale a pena agir.
+
 ## Andamento
 
 - [x] Entendimento do negócio e planejamento da solução
 - [x] Cálculo do baseline e simulação do ROI
-- [ ] Qualidade dos dados e análise descritiva
+- [x] Qualidade dos dados e análise descritiva
 - [ ] Engenharia de variáveis e análise exploratória
 - [ ] Seleção de variáveis e preparação dos dados
 - [ ] Modelagem e ajuste fino
@@ -39,7 +53,9 @@ retenção do RH e o custo de cada ação definem o ROI.
 | [Introdução](00_Introducao/Introducao.pdf) | O problema, as etapas e a entrega do projeto |
 | [CRISP-DM](01_CRISP/CRISP-DM.pdf) | O método, o problema de negócio e o planejamento da solução |
 | [ROI](02_ROI/ROI.pdf) | Métricas de classificação, limiar de decisão e retorno financeiro |
-| [Baseline e ROI](scripts/01-baseline_calculo.ipynb) | Notebook com o custo das saídas e os cenários de retorno |
+| [Qualidade dos dados](03_Qualidade_dos_Dados/Qualidade-dos-Dados.pdf) | Tipos, separação dos dados, estatística descritiva, distribuições e variáveis promissoras |
+| [Notebook: baseline e ROI](scripts/00-baseline.ipynb) | Custo das saídas e cenários de retorno |
+| [Notebook: qualidade dos dados](scripts/01-baseline_calculo.ipynb) | O baseline seguido da análise de qualidade e da estatística descritiva |
 
 ## Dados
 
@@ -49,8 +65,9 @@ criado por cientistas de dados da IBM. A versão original tem 1.470 linhas e 237
 linhas e 528 saídas.
 
 **Limitação:** parte das linhas de saída tem valores que não aparecem entre quem ficou (por exemplo,
-satisfação igual a 0), um sinal de registros artificiais. Isso será examinado na etapa de qualidade dos
-dados e deve ser considerado ao interpretar os resultados.
+satisfação igual a 0), um sinal de registros artificiais. Se forem, a taxa de saída e o custo total
+estão inflados, e o desempenho de um modelo pode sair otimista. O
+[relatório de qualidade dos dados](03_Qualidade_dos_Dados/Qualidade-dos-Dados.pdf) detalha o problema.
 
 ## Como reproduzir
 
@@ -63,4 +80,4 @@ source .venv/bin/activate        # no Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Depois, abra `scripts/01-baseline_calculo.ipynb` no VS Code ou no Jupyter e execute as células.
+Depois, abra os notebooks da pasta `scripts/` no VS Code ou no Jupyter e execute as células.
