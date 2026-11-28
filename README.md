@@ -54,9 +54,12 @@ dados e deve ser considerado ao interpretar os resultados.
 
 ## Como reproduzir
 
-Com Python 3.12:
+O projeto usa **Python 3.12.0**, indicado no arquivo `.python-version` (lido automaticamente pelo
+pyenv). Na pasta do projeto, crie o ambiente virtual e instale as bibliotecas:
 
 ```bash
+python -m venv .venv
+source .venv/bin/activate        # no Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
