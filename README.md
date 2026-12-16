@@ -61,7 +61,7 @@ A análise das colunas usa somente o treino (1.320 linhas), separado do teste de
 | [Notebook: baseline e ROI](scripts/00-baseline.ipynb) | Versão com o custo das saídas e os cenários de retorno |
 | [Notebook: qualidade dos dados](scripts/03-data_quality.ipynb) | Versão até a análise de qualidade e a estatística descritiva |
 | [Notebook: engenharia de features](scripts/04-feature_engineering.ipynb) | Versão até a criação das novas variáveis |
-| [Notebook: análise exploratória](scripts/04-exploratory_data_analysis.ipynb) | Versão até a análise univariada, bivariada e multivariada |
+| [Notebook: análise exploratória](scripts/05-exploratory_data_analysis.ipynb) | Versão até a análise univariada, bivariada e multivariada |
 
 ## Dados
 
