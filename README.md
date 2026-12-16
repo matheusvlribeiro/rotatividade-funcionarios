@@ -42,7 +42,7 @@ A análise das colunas usa somente o treino (1.320 linhas), separado do teste de
 - [x] Cálculo do baseline e simulação do ROI
 - [x] Qualidade dos dados e análise descritiva
 - [x] Engenharia de variáveis
-- [ ] Análise exploratória
+- [x] Análise exploratória
 - [ ] Seleção de variáveis e preparação dos dados
 - [ ] Modelagem e ajuste fino
 - [ ] Avaliação e página web
@@ -56,10 +56,12 @@ A análise das colunas usa somente o treino (1.320 linhas), separado do teste de
 | [ROI](02_ROI/ROI.pdf) | Métricas de classificação, limiar de decisão e retorno financeiro |
 | [Qualidade dos dados](03_Qualidade_dos_Dados/Qualidade-dos-Dados.pdf) | Tipos, separação dos dados, estatística descritiva, distribuições e variáveis promissoras |
 | [Engenharia de features](04_Engenharia_de_Features/Engenharia-de-Features.pdf) | Mapa mental, hipóteses, variáveis criadas e cuidados antes de modelar |
+| [Análise exploratória](05_Analise_Exploratoria/Analise-Exploratoria.pdf) | Separabilidade, análises bivariada e multivariada e candidatas para a seleção |
 | [Notebook principal](scripts/analise-rotatividade.ipynb) | A análise completa, atualizada a cada etapa |
 | [Notebook: baseline e ROI](scripts/00-baseline.ipynb) | Versão com o custo das saídas e os cenários de retorno |
 | [Notebook: qualidade dos dados](scripts/03-data_quality.ipynb) | Versão até a análise de qualidade e a estatística descritiva |
 | [Notebook: engenharia de features](scripts/04-feature_engineering.ipynb) | Versão até a criação das novas variáveis |
+| [Notebook: análise exploratória](scripts/04-exploratory_data_analysis.ipynb) | Versão até a análise univariada, bivariada e multivariada |
 
 ## Dados
 
