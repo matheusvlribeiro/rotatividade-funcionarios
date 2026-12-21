@@ -58,7 +58,7 @@ A análise das colunas usa somente o treino (1.320 linhas), separado do teste de
 | [Qualidade dos dados](03_Qualidade_dos_Dados/Qualidade-dos-Dados.pdf) | Tipos, separação dos dados, estatística descritiva, distribuições e variáveis promissoras |
 | [Engenharia de features](04_Engenharia_de_Features/Engenharia-de-Features.pdf) | Mapa mental, hipóteses, variáveis criadas e cuidados antes de modelar |
 | [Análise exploratória](05_Analise_Exploratoria/Analise-Exploratoria.pdf) | Separabilidade, análises bivariada e multivariada e candidatas para a seleção |
-| [Seleção de features](06_Selecao_de_Features/Selecao-de-Features.pdf) | Filtros, Boruta e as 26 variáveis que seguem para a preparação |
+| [Seleção de features](06_Selecao_de_Features/Selecao-de-Features.pdf) | Filtros, Boruta e as 24 variáveis que seguem para a preparação |
 | [Notebook principal](scripts/analise-rotatividade.ipynb) | A análise completa, atualizada a cada etapa |
 | [Notebook: baseline e ROI](scripts/00-baseline.ipynb) | Versão com o custo das saídas e os cenários de retorno |
 | [Notebook: qualidade dos dados](scripts/03-data_quality.ipynb) | Versão até a análise de qualidade e a estatística descritiva |
