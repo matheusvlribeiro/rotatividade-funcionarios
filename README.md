@@ -44,7 +44,7 @@ A análise das colunas usa somente o treino (1.320 linhas), separado do teste de
 - [x] Engenharia de variáveis
 - [x] Análise exploratória
 - [x] Seleção de variáveis
-- [ ] Preparação dos dados
+- [x] Preparação dos dados
 - [ ] Modelagem e ajuste fino
 - [ ] Avaliação e página web
 
@@ -59,11 +59,14 @@ A análise das colunas usa somente o treino (1.320 linhas), separado do teste de
 | [Engenharia de features](04_Engenharia_de_Features/Engenharia-de-Features.pdf) | Mapa mental, hipóteses, variáveis criadas e cuidados antes de modelar |
 | [Análise exploratória](05_Analise_Exploratoria/Analise-Exploratoria.pdf) | Separabilidade, análises bivariada e multivariada e candidatas para a seleção |
 | [Seleção de features](06_Selecao_de_Features/Selecao-de-Features.pdf) | Filtros, Boruta e as 24 variáveis que seguem para a preparação |
+| [Preparação dos dados](07_Preparacao_dos_Dados/Preparacao-dos-Dados.pdf) | Separação da validação, outliers, normalidade, scalers e encoders |
 | [Notebook principal](scripts/analise-rotatividade.ipynb) | A análise completa, atualizada a cada etapa |
 | [Notebook: baseline e ROI](scripts/00-baseline.ipynb) | Versão com o custo das saídas e os cenários de retorno |
 | [Notebook: qualidade dos dados](scripts/03-data_quality.ipynb) | Versão até a análise de qualidade e a estatística descritiva |
 | [Notebook: engenharia de features](scripts/04-feature_engineering.ipynb) | Versão até a criação das novas variáveis |
 | [Notebook: análise exploratória](scripts/05-exploratory_data_analysis.ipynb) | Versão até a análise univariada, bivariada e multivariada |
+| [Notebook: seleção de features](scripts/06-feature_selection.ipynb) | Versão até os filtros, o Boruta e a lista final de variáveis |
+| [Notebook: preparação dos dados](scripts/07-data_preparation.ipynb) | Versão até a normalização e a codificação das categóricas |
 
 ## Dados
 
