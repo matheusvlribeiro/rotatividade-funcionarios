@@ -45,7 +45,8 @@ A análise das colunas usa somente o treino (1.320 linhas), separado do teste de
 - [x] Análise exploratória
 - [x] Seleção de variáveis
 - [x] Preparação dos dados
-- [ ] Modelagem e ajuste fino
+- [x] Modelagem
+- [ ] Ajuste fino
 - [ ] Avaliação e página web
 
 ## Conteúdo
@@ -60,6 +61,7 @@ A análise das colunas usa somente o treino (1.320 linhas), separado do teste de
 | [Análise exploratória](05_Analise_Exploratoria/Analise-Exploratoria.pdf) | Separabilidade, análises bivariada e multivariada e candidatas para a seleção |
 | [Seleção de features](06_Selecao_de_Features/Selecao-de-Features.pdf) | Filtros, Boruta e as 24 variáveis que seguem para a preparação |
 | [Preparação dos dados](07_Preparacao_dos_Dados/Preparacao-dos-Dados.pdf) | Separação da validação, outliers, normalidade, scalers e encoders |
+| [Modelos de machine learning](08_Modelos_de_ML/Modelos-de-ML.pdf) | Métricas, os algoritmos explicados com figuras e a escolha do XGBoost |
 | [Notebook principal](scripts/analise-rotatividade.ipynb) | A análise completa, atualizada a cada etapa |
 | [Notebook: baseline e ROI](scripts/00-baseline.ipynb) | Versão com o custo das saídas e os cenários de retorno |
 | [Notebook: qualidade dos dados](scripts/03-data_quality.ipynb) | Versão até a análise de qualidade e a estatística descritiva |
@@ -67,6 +69,7 @@ A análise das colunas usa somente o treino (1.320 linhas), separado do teste de
 | [Notebook: análise exploratória](scripts/05-exploratory_data_analysis.ipynb) | Versão até a análise univariada, bivariada e multivariada |
 | [Notebook: seleção de features](scripts/06-feature_selection.ipynb) | Versão até os filtros, o Boruta e a lista final de variáveis |
 | [Notebook: preparação dos dados](scripts/07-data_preparation.ipynb) | Versão até a normalização e a codificação das categóricas |
+| [Notebook: modelos de ML](scripts/08-machine_learning.ipynb) | Versão até a comparação dos modelos e a escolha |
 
 ## Dados
 
