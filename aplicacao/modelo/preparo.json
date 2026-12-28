@@ -1,0 +1,143 @@
+{
+  "threshold": 0.22107449173927307,
+  "features": [
+    "Age",
+    "EnvironmentSatisfaction",
+    "JobInvolvement",
+    "JobLevel",
+    "JobSatisfaction",
+    "MonthlyIncome",
+    "PerformanceRating",
+    "RelationshipSatisfaction",
+    "StockOptionLevel",
+    "TotalWorkingYears",
+    "TrainingTimesLastYear",
+    "WorkLifeBalance",
+    "YearsAtCompany",
+    "YearsInCurrentRole",
+    "YearsWithCurrManager",
+    "CareerStability",
+    "LoyaltyRatio",
+    "CommuteImpact",
+    "ManagerTrust",
+    "TotalSatisfactionScore",
+    "OverTimeRisk",
+    "Income_Age_Ratio",
+    "MaritalStatus_Divorced",
+    "MaritalStatus_Married",
+    "MaritalStatus_Single",
+    "OverTime_Yes"
+  ],
+  "median_income_per_level": {
+    "0": 2368.0,
+    "1": 2657.0,
+    "2": 5373.0,
+    "3": 9824.0,
+    "4": 16299.0,
+    "5": 19241.5
+  },
+  "scaling": {
+    "JobInvolvement": [
+      3.0,
+      1.0
+    ],
+    "JobLevel": [
+      2.0,
+      1.0
+    ],
+    "MonthlyIncome": [
+      4774.5,
+      5278.5
+    ],
+    "PerformanceRating": [
+      3.0,
+      1.0
+    ],
+    "StockOptionLevel": [
+      1.0,
+      1.0
+    ],
+    "TotalWorkingYears": [
+      9.0,
+      9.0
+    ],
+    "TrainingTimesLastYear": [
+      3.0,
+      1.0
+    ],
+    "WorkLifeBalance": [
+      3.0,
+      1.0
+    ],
+    "YearsAtCompany": [
+      5.0,
+      7.0
+    ],
+    "YearsInCurrentRole": [
+      2.0,
+      6.0
+    ],
+    "YearsWithCurrManager": [
+      3.0,
+      6.0
+    ],
+    "CareerStability": [
+      3.0,
+      3.6
+    ],
+    "CommuteImpact": [
+      0.0013272604909235447,
+      0.002666714219425297
+    ],
+    "TotalSatisfactionScore": [
+      11.0,
+      3.0
+    ],
+    "OverTimeRisk": [
+      0.0,
+      1.0
+    ],
+    "Income_Age_Ratio": [
+      136.06455512572535,
+      125.366496003996
+    ],
+    "Age": [
+      17.0,
+      43.0
+    ],
+    "EnvironmentSatisfaction": [
+      0.0,
+      4.0
+    ],
+    "JobSatisfaction": [
+      0.0,
+      4.0
+    ],
+    "RelationshipSatisfaction": [
+      0.0,
+      4.0
+    ],
+    "LoyaltyRatio": [
+      0.0,
+      1.0
+    ],
+    "ManagerTrust": [
+      0.0,
+      1.0
+    ]
+  },
+  "business": {
+    "total_leavers": 528,
+    "avg_attrition_cost": 46195.295454545456
+  },
+  "test": {
+    "all": {
+      "recall": 0.803030303030303,
+      "precision": 0.7114093959731543
+    },
+    "clean": {
+      "recall": 0.6428571428571429,
+      "precision": 0.5113636363636364
+    }
+  }
+}

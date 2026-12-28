@@ -6,3 +6,9 @@
 __pycache__/
 .venv/
 *.pyc
+
+# chaves e credenciais
+.env.*
+.streamlit/secrets.toml
+*.pem
+*.key
