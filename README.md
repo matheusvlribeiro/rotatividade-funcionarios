@@ -17,7 +17,7 @@ precisa saber em quem agir antes que a saída aconteça.
 ## Resultado
 
 XGBoost ajustado, avaliado uma única vez em 441 funcionários que o modelo nunca tinha visto
-(AUC de 0,91).
+(AUC de 0,91; sem os registros suspeitos, 0,83).
 
 Parte das saídas da base tem valores que não aparecem em quem ficou (como satisfação igual a 0),
 sinal de registros artificiais. Por isso o resultado é mostrado também sem essas linhas, que é a
