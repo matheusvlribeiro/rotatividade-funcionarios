@@ -9,6 +9,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import xgboost as xgb
+from matplotlib.ticker import PercentFormatter
+from sklearn.metrics import average_precision_score, precision_recall_curve
 from sklearn.model_selection import train_test_split
 
 ROOT = Path(__file__).parent.parent
@@ -62,6 +64,30 @@ ax.set_yticks([])
 ax.set_ylim(0, 0.92)
 bare(ax)
 save(fig, 'resultado.png')
+
+# curva precisão x recall no teste, com o ponto do limite de decisão
+proba = model.predict_proba(validate(test))
+precision, recall, _ = precision_recall_curve(y_test, proba)
+chosen = results['all']
+fig, ax = plt.subplots(figsize=(8, 4.2))
+ax.plot(recall, precision, color=BLUE, linewidth=2)
+ax.axhline(y_test.mean(), color=MUTED, linewidth=1, linestyle='--')
+ax.text(0.01, y_test.mean() + 0.025, f'Sorteio: {y_test.mean():.0%}', color=MUTED)
+ax.plot(chosen['recall'], chosen['precision'], 'o', color=ORANGE, markersize=10,
+        markeredgecolor='white', markeredgewidth=2)
+ax.annotate(f"Ponto escolhido\nrecall {chosen['recall']:.0%}, precisão {chosen['precision']:.0%}",
+            (chosen['recall'], chosen['precision']), xytext=(-12, -14),
+            textcoords='offset points', ha='right', va='top')
+ax.set_xlabel('Recall')
+ax.set_ylabel('Precisão')
+ax.set_xlim(0, 1.01)
+ax.set_ylim(0, 1.04)
+ax.xaxis.set_major_formatter(PercentFormatter(1))
+ax.yaxis.set_major_formatter(PercentFormatter(1))
+ax.grid(color=GRID, linewidth=0.8)
+bare(ax)
+save(fig, 'curva_pr.png')
+print(f'AP no teste: {average_precision_score(y_test, proba):.3f}')
 
 # 2. o que mais pesa na previsão (contribuições do XGBoost)
 matrix = model.transform(validate(test[regular]))
