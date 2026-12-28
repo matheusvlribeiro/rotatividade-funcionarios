@@ -1,71 +1,64 @@
 # Rotatividade de Funcionários
 
-Projeto de ciência de dados, do início ao fim, para **prever quais funcionários têm risco de deixar a
-empresa** e estimar quanto dinheiro se economiza agindo antes. O trabalho segue o método CRISP-DM.
+**Quem tem risco de sair da empresa, e quanto se economiza agindo antes?** Projeto de ciência de dados
+do início ao fim: do problema de negócio a uma aplicação publicada.
 
-**[Testar a aplicação](https://rotatividade-funcionarios-matheusvlribeiro.streamlit.app/)**
+**[▶ Testar a aplicação](https://rotatividade-funcionarios-matheusvlribeiro.streamlit.app/)**
 
-## Problema de negócio
+`Python` · `pandas` · `scikit-learn` · `XGBoost` · `Optuna` · `Streamlit`
 
-Cada saída custa recrutamento, treinamento, produtividade e conhecimento, e isso reduz a margem da
-empresa. O objetivo é ajudar o RH a diminuir a rotatividade. A entrega é uma [página web](https://rotatividade-funcionarios-matheusvlribeiro.streamlit.app/) em que o RH
-envia um arquivo `.csv`, ou preenche os dados de uma pessoa, e vê o risco de saída.
+![Aplicação: lista de funcionários ordenada pelo risco de saída](imagens/aplicacao.png)
 
-## Situação atual (baseline)
+## O problema
 
-| Indicador | Valor |
-|---|---|
-| Funcionários na base | 1.761 |
-| Saídas | 528 (30%) |
-| Custo médio por saída | US$ 46.195 |
-| Custo total das saídas | US$ 24,4 milhões |
+Em uma base de 1.761 funcionários, **30% saíram**, um custo estimado de **US$ 24,4 milhões**. O RH
+precisa saber em quem agir antes que a saída aconteça.
 
-O custo de cada saída é uma premissa: 40%, 100% ou 200% do salário anual, conforme o nível do cargo.
-Nas simulações de retorno, o *recall* define o tamanho da economia, enquanto a *precision*, a taxa de
-retenção do RH e o custo de cada ação definem o ROI.
+## Resultado
 
-## Resultado do modelo
+XGBoost ajustado, avaliado uma única vez em 441 funcionários que o modelo nunca tinha visto
+(AUC de 0,91).
 
-XGBoost ajustado, com limite de decisão de 22%, avaliado uma única vez em 441 funcionários que o
-modelo nunca tinha visto.
+Parte das saídas da base tem valores que não aparecem em quem ficou (como satisfação igual a 0),
+sinal de registros artificiais. Por isso o resultado é mostrado também sem essas linhas, que é a
+**expectativa realista**.
 
-| Teste | Recall | Precisão | Retorno sobre o custo da ação |
-|---|---|---|---|
-| Todas as linhas | 80% | 71% | cerca de 96% |
-| Sem as linhas suspeitas (expectativa realista) | 64% | 51% | cerca de 40% |
+<p align="center">
+  <img src="imagens/resultado.png" width="640" alt="Recall de 80% e precisão de 71% no teste completo; 64% e 51% sem registros suspeitos">
+</p>
 
-A AUC no teste completo é 0,91. O retorno supõe 30% de retenção e US$ 5 mil por ação, valores ainda
-não medidos. As "linhas suspeitas" são explicadas em [Qualidade dos dados](#qualidade-dos-dados-principais-achados).
+## Retorno financeiro
 
-## Qualidade dos dados: principais achados
+<p align="center">
+  <img src="imagens/retorno.png" width="640" alt="Economia líquida de US$ 2,9 milhões no teste completo e US$ 1,4 milhão sem registros suspeitos">
+</p>
 
-A análise das colunas usa somente o treino (1.320 linhas), separado do teste de forma estratificada.
+Projeção de um ano para a base toda, supondo que o RH retenha 30% das saídas identificadas, a um
+custo de US$ 5 mil por ação.
 
-- **Não há valores vazios**, mas há valores suspeitos, como zero em notas de satisfação e no nível do
-  cargo, ou mais anos de empresa do que de carreira.
-- **194 das 396 saídas (49%)** têm ao menos um valor ou uma inconsistência que não aparece em ninguém
-  que ficou. Um modelo pode aprender esse atalho e parecer melhor do que é.
-- **Candidatas mais promissoras**, desconsiderando essas linhas: hora extra, cargo, estado civil,
-  salário, nível do cargo, idade, tempo de carreira, de casa, de função e com o gestor, e opções de
-  ações. Várias delas são correlacionadas entre si.
-- **O custo por saída é muito assimétrico** (base completa): a média é de US$ 46.195, a mediana de US$ 16.166.
-  Isso muda a conta de quando vale a pena agir.
+## O que mais pesa na previsão
 
-## Andamento
+<p align="center">
+  <img src="imagens/fatores.png" width="640" alt="Hora extra, satisfação geral e opções de ações são os fatores de maior peso">
+</p>
 
-- [x] Entendimento do negócio e planejamento da solução
-- [x] Cálculo do baseline e simulação do ROI
-- [x] Qualidade dos dados e análise descritiva
-- [x] Engenharia de variáveis
-- [x] Análise exploratória
-- [x] Seleção de variáveis
-- [x] Preparação dos dados
-- [x] Modelagem
-- [x] Ajuste fino
-- [x] Avaliação no teste
-- [x] Página web
+Peso de cada variável nas previsões do modelo. Indica associação, não causa.
 
-## Conteúdo
+## Conclusão
+
+- **O modelo se paga mesmo no cenário realista:** ROI de cerca de 40% (96% no teste completo).
+- **Onde o RH pode olhar primeiro:** hora extra, satisfação e opções de ações.
+- **Próximo passo:** medir com o RH a taxa de retenção e o custo de cada ação, hoje suposições, e
+  confirmar a origem dos registros suspeitos.
+
+## Como foi feito
+
+Entendimento do negócio → qualidade dos dados → criação e seleção de variáveis → comparação de
+quatro algoritmos → ajuste de hiperparâmetros → escolha do limite de decisão pelo retorno → teste →
+aplicação web.
+
+<details>
+<summary><b>Relatórios e notebooks de cada etapa</b></summary>
 
 | Arquivo | O que tem |
 |---|---|
@@ -92,19 +85,10 @@ A análise das colunas usa somente o treino (1.320 linhas), separado do teste de
 | [Notebook: ajuste fino](scripts/09-fine_tuning.ipynb) | Versão até a busca de hiperparâmetros |
 | [Notebook: desempenho](scripts/10-model_performance.ipynb) | Versão completa, com o limite de decisão e o teste |
 
-## Dados
+</details>
 
-[`dataset/hr_attrition.csv`](dataset/hr_attrition.csv) é uma versão balanceada do dataset público e
-fictício [IBM HR Analytics Employee Attrition & Performance](https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset),
-criado por cientistas de dados da IBM. A versão original tem 1.470 linhas e 237 saídas; esta tem 1.761
-linhas e 528 saídas.
-
-**Limitação:** parte das linhas de saída tem valores que não aparecem entre quem ficou (por exemplo,
-satisfação igual a 0), um sinal de registros artificiais. Se forem, a taxa de saída e o custo total
-estão inflados, e o desempenho de um modelo pode sair otimista. O
-[relatório de qualidade dos dados](03_Qualidade_dos_Dados/Qualidade-dos-Dados.pdf) detalha o problema.
-
-## Como reproduzir
+<details>
+<summary><b>Como reproduzir</b></summary>
 
 O projeto usa **Python 3.12.0**, indicado no arquivo `.python-version` (lido automaticamente pelo
 pyenv). Na pasta do projeto, crie o ambiente virtual e instale as bibliotecas:
@@ -123,3 +107,13 @@ Para rodar a página na sua máquina:
 pip install -r aplicacao/requirements.txt
 streamlit run aplicacao/app.py --server.address localhost
 ```
+
+As figuras deste README são geradas por `python imagens/gerar_figuras.py`.
+
+</details>
+
+## Dados
+
+Versão balanceada do dataset público e fictício
+[IBM HR Analytics Employee Attrition & Performance](https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset).
+O [relatório de qualidade dos dados](03_Qualidade_dos_Dados/Qualidade-dos-Dados.pdf) detalha os registros suspeitos.
