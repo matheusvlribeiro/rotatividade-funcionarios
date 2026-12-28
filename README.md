@@ -5,7 +5,7 @@ do início ao fim: do problema de negócio a uma aplicação publicada.
 
 **[▶ Testar a aplicação](https://rotatividade-funcionarios-matheusvlribeiro.streamlit.app/)**
 
-`Python` · `pandas` · `scikit-learn` · `XGBoost` · `Optuna` · `Curva ROC (AUC 0,91)`
+`Python` · `pandas` · `scikit-learn` · `XGBoost` · `Optuna` · `AUC` · `Curva ROC`
 
 ![Aplicação: lista de funcionários ordenada pelo risco de saída](imagens/aplicacao.png)
 
