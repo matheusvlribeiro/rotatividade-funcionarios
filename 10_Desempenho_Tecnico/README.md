@@ -10,8 +10,8 @@ O limite de decisão foi escolhido pelo retorno financeiro e o modelo foi avalia
   <img src="../imagens/curva_pr.png" width="600" alt="Curva precisão x recall no teste, muito acima do sorteio, com o ponto escolhido em 80% de recall e 71% de precisão">
 </p>
 
-Curva precisão x recall no teste (precisão média de 0,87). O ponto escolhido é o limite de decisão que dá
-o melhor retorno financeiro.
+Curva precisão x recall no teste (precisão média de 0,87). O ponto escolhido é o limite de decisão definido
+na validação, pelo melhor retorno financeiro.
 
 <p align="center">
   <img src="../imagens/retorno.png" width="600" alt="Investimento e economia líquida por ano">
