@@ -1,7 +1,6 @@
 # Rotatividade de Funcionários
 
-**Quem tem risco de sair da empresa, e quanto se economiza agindo antes?** Projeto de ciência de dados
-do início ao fim: do problema de negócio a uma aplicação publicada.
+**Quem tem risco de sair da empresa, e quanto se economiza agindo antes?**
 
 **[▶ Testar a aplicação](https://rotatividade-funcionarios-matheusvlribeiro.streamlit.app/)**
 
