@@ -5,7 +5,7 @@ do início ao fim: do problema de negócio a uma aplicação publicada.
 
 **[▶ Testar a aplicação](https://rotatividade-funcionarios-matheusvlribeiro.streamlit.app/)**
 
-`Python` · `pandas` · `scikit-learn` · `XGBoost` · `Optuna` · `Streamlit`
+`Python` · `pandas` · `scikit-learn` · `XGBoost` · `Optuna` · `AUC 0,91`
 
 ![Aplicação: lista de funcionários ordenada pelo risco de saída](imagens/aplicacao.png)
 
