@@ -22,6 +22,19 @@ O custo de cada saída é uma premissa: 40%, 100% ou 200% do salário anual, con
 Nas simulações de retorno, o *recall* define o tamanho da economia, enquanto a *precision*, a taxa de
 retenção do RH e o custo de cada ação definem o ROI.
 
+## Resultado do modelo
+
+XGBoost ajustado, com limite de decisão de 22%, avaliado uma única vez em 441 funcionários que o
+modelo nunca tinha visto.
+
+| Teste | Recall | Precisão | Retorno sobre o custo da ação |
+|---|---|---|---|
+| Todas as linhas | 80% | 71% | cerca de 96% |
+| Sem as linhas suspeitas (expectativa realista) | 64% | 51% | cerca de 40% |
+
+A AUC no teste completo é 0,91. O retorno supõe 30% de retenção e US$ 5 mil por ação, valores ainda
+não medidos. As "linhas suspeitas" são explicadas em [Qualidade dos dados](#qualidade-dos-dados-principais-achados).
+
 ## Qualidade dos dados: principais achados
 
 A análise das colunas usa somente o treino (1.320 linhas), separado do teste de forma estratificada.
@@ -46,8 +59,9 @@ A análise das colunas usa somente o treino (1.320 linhas), separado do teste de
 - [x] Seleção de variáveis
 - [x] Preparação dos dados
 - [x] Modelagem
-- [ ] Ajuste fino
-- [ ] Avaliação e página web
+- [x] Ajuste fino
+- [x] Avaliação no teste
+- [ ] Página web
 
 ## Conteúdo
 
@@ -62,6 +76,8 @@ A análise das colunas usa somente o treino (1.320 linhas), separado do teste de
 | [Seleção de features](06_Selecao_de_Features/Selecao-de-Features.pdf) | Filtros, Boruta e as 24 variáveis que seguem para a preparação |
 | [Preparação dos dados](07_Preparacao_dos_Dados/Preparacao-dos-Dados.pdf) | Separação da validação, outliers, normalidade, scalers e encoders |
 | [Modelos de machine learning](08_Modelos_de_ML/Modelos-de-ML.pdf) | Métricas, os algoritmos explicados com figuras e a escolha do XGBoost |
+| [Ajuste fino](09_Fine_Tuning/Ajuste-Fino.pdf) | Cross-validation, busca de hiperparâmetros e XGBoost x Random Forest |
+| [Desempenho do modelo](10_Desempenho_Tecnico/Desempenho-do-Modelo.pdf) | Limite de decisão, curvas ROC e precisão x recall, resultado no teste |
 | [Notebook principal](scripts/analise-rotatividade.ipynb) | A análise completa, atualizada a cada etapa |
 | [Notebook: baseline e ROI](scripts/00-baseline.ipynb) | Versão com o custo das saídas e os cenários de retorno |
 | [Notebook: qualidade dos dados](scripts/03-data_quality.ipynb) | Versão até a análise de qualidade e a estatística descritiva |
@@ -70,6 +86,8 @@ A análise das colunas usa somente o treino (1.320 linhas), separado do teste de
 | [Notebook: seleção de features](scripts/06-feature_selection.ipynb) | Versão até os filtros, o Boruta e a lista final de variáveis |
 | [Notebook: preparação dos dados](scripts/07-data_preparation.ipynb) | Versão até a normalização e a codificação das categóricas |
 | [Notebook: modelos de ML](scripts/08-machine_learning.ipynb) | Versão até a comparação dos modelos e a escolha |
+| [Notebook: ajuste fino](scripts/09-fine_tuning.ipynb) | Versão até a busca de hiperparâmetros |
+| [Notebook: desempenho](scripts/10-model_performance.ipynb) | Versão completa, com o limite de decisão e o teste |
 
 ## Dados
 
