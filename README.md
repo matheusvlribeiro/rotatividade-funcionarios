@@ -3,11 +3,13 @@
 Projeto de ciência de dados, do início ao fim, para **prever quais funcionários têm risco de deixar a
 empresa** e estimar quanto dinheiro se economiza agindo antes. O trabalho segue o método CRISP-DM.
 
+**[Testar a aplicação](https://rotatividade-funcionarios-matheusvlribeiro.streamlit.app/)**
+
 ## Problema de negócio
 
 Cada saída custa recrutamento, treinamento, produtividade e conhecimento, e isso reduz a margem da
-empresa. O objetivo é ajudar o RH a diminuir a rotatividade. A entrega planejada é uma página web em
-que o RH envia um arquivo `.csv` e o recebe de volta com o risco de saída de cada pessoa.
+empresa. O objetivo é ajudar o RH a diminuir a rotatividade. A entrega é uma [página web](https://rotatividade-funcionarios-matheusvlribeiro.streamlit.app/) em que o RH
+envia um arquivo `.csv`, ou preenche os dados de uma pessoa, e vê o risco de saída.
 
 ## Situação atual (baseline)
 
@@ -61,7 +63,7 @@ A análise das colunas usa somente o treino (1.320 linhas), separado do teste de
 - [x] Modelagem
 - [x] Ajuste fino
 - [x] Avaliação no teste
-- [ ] Página web
+- [x] Página web
 
 ## Conteúdo
 
@@ -78,6 +80,7 @@ A análise das colunas usa somente o treino (1.320 linhas), separado do teste de
 | [Modelos de machine learning](08_Modelos_de_ML/Modelos-de-ML.pdf) | Métricas, os algoritmos explicados com figuras e a escolha do XGBoost |
 | [Ajuste fino](09_Fine_Tuning/Ajuste-Fino.pdf) | Cross-validation, busca de hiperparâmetros e XGBoost x Random Forest |
 | [Desempenho do modelo](10_Desempenho_Tecnico/Desempenho-do-Modelo.pdf) | Limite de decisão, curvas ROC e precisão x recall, resultado no teste |
+| [Aplicação web](aplicacao/app.py) | Página em Streamlit, com o modelo salvo em JSON e a mesma preparação do notebook |
 | [Notebook principal](scripts/analise-rotatividade.ipynb) | A análise completa, atualizada a cada etapa |
 | [Notebook: baseline e ROI](scripts/00-baseline.ipynb) | Versão com o custo das saídas e os cenários de retorno |
 | [Notebook: qualidade dos dados](scripts/03-data_quality.ipynb) | Versão até a análise de qualidade e a estatística descritiva |
@@ -113,3 +116,10 @@ pip install -r requirements.txt
 ```
 
 Depois, abra os notebooks da pasta `scripts/` no VS Code ou no Jupyter e execute as células.
+
+Para rodar a página na sua máquina:
+
+```bash
+pip install -r aplicacao/requirements.txt
+streamlit run aplicacao/app.py --server.address localhost
+```
