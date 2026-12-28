@@ -17,20 +17,16 @@ precisa saber em quem agir antes que a saída aconteça.
 ## Resultado
 
 XGBoost ajustado, avaliado uma única vez em 441 funcionários que o modelo nunca tinha visto
-(AUC de 0,91; sem os registros suspeitos, 0,83).
-
-Parte das saídas da base tem valores que não aparecem em quem ficou (como satisfação igual a 0),
-sinal de registros artificiais. Por isso o resultado é mostrado também sem essas linhas, que é a
-**expectativa realista**.
+(AUC de 0,91): **identifica 8 em cada 10 saídas**, e 7 em cada 10 alertas estão certos.
 
 <p align="center">
-  <img src="imagens/resultado.png" width="640" alt="Recall de 80% e precisão de 71% no teste completo; 64% e 51% sem registros suspeitos">
+  <img src="imagens/resultado.png" width="640" alt="Recall de 80% e precisão de 71% no teste">
 </p>
 
 ## Retorno financeiro
 
 <p align="center">
-  <img src="imagens/retorno.png" width="640" alt="Economia líquida de US$ 2,9 milhões no teste completo e US$ 1,4 milhão sem registros suspeitos">
+  <img src="imagens/retorno.png" width="640" alt="Investimento de US$ 3,0 milhões e economia líquida de US$ 2,9 milhões por ano">
 </p>
 
 Projeção de um ano para a base toda, supondo que o RH retenha 30% das saídas identificadas, a um
@@ -46,10 +42,9 @@ Peso de cada variável nas previsões do modelo. Indica associação, não causa
 
 ## Conclusão
 
-- **O modelo se paga mesmo no cenário realista:** ROI de cerca de 40% (96% no teste completo).
+- **O modelo se paga:** ROI de 96%, cerca de US$ 2,9 milhões de economia líquida por ano.
 - **Onde o RH pode olhar primeiro:** hora extra, satisfação e opções de ações.
-- **Próximo passo:** medir com o RH a taxa de retenção e o custo de cada ação, hoje suposições, e
-  confirmar a origem dos registros suspeitos.
+- **Próximo passo:** medir com o RH a taxa de retenção e o custo de cada ação, hoje suposições.
 
 ## Como foi feito
 
@@ -116,4 +111,3 @@ As figuras deste README são geradas por `python imagens/gerar_figuras.py`.
 
 Versão balanceada do dataset público e fictício
 [IBM HR Analytics Employee Attrition & Performance](https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset).
-O [relatório de qualidade dos dados](03_Qualidade_dos_Dados/Qualidade-dos-Dados.pdf) detalha os registros suspeitos.

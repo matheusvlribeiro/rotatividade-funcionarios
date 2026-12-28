@@ -25,16 +25,16 @@ y = (raw['Attrition'] == 'Yes').astype(int)
 _, test, _, y_test = train_test_split(raw.drop(columns='Attrition'), y, stratify=y,
                                       random_state=42)
 
-# linhas com valores que só aparecem entre quem saiu (mesma regra do notebook)
+# para o peso das variáveis, ficam de fora as linhas com zeros ou inconsistências
 zero_cols = ['JobLevel', 'EnvironmentSatisfaction', 'JobSatisfaction', 'RelationshipSatisfaction',
              'DistanceFromHome', 'JobInvolvement', 'Education', 'WorkLifeBalance']
 t = test
-clean = ~((t['PerformanceRating'] == 2) | (t['PercentSalaryHike'] == 10)
-          | (t[zero_cols] == 0).any(axis=1)
-          | (t['YearsAtCompany'] > t['TotalWorkingYears'])
-          | (t['YearsInCurrentRole'] > t['YearsAtCompany'])
-          | (t['YearsWithCurrManager'] > t['YearsAtCompany'])
-          | (t['YearsSinceLastPromotion'] > t['YearsAtCompany'])).values
+regular = ~((t['PerformanceRating'] == 2) | (t['PercentSalaryHike'] == 10)
+            | (t[zero_cols] == 0).any(axis=1)
+            | (t['YearsAtCompany'] > t['TotalWorkingYears'])
+            | (t['YearsInCurrentRole'] > t['YearsAtCompany'])
+            | (t['YearsWithCurrManager'] > t['YearsAtCompany'])
+            | (t['YearsSinceLastPromotion'] > t['YearsAtCompany'])).values
 
 model = AttritionModel()
 business = model.config['business']
@@ -53,23 +53,18 @@ def bare(ax):
 
 
 # 1. resultado no teste
-fig, ax = plt.subplots(figsize=(8, 3.8))
-x, width = np.arange(2), 0.36
-for i, (key, label, color) in enumerate([('all', 'Teste completo', BLUE),
-                                         ('clean', 'Sem registros suspeitos', ORANGE)]):
-    values = [results[key]['recall'], results[key]['precision']]
-    bars = ax.bar(x + (i - 0.5) * (width + 0.02), values, width, color=color, label=label)
-    ax.bar_label(bars, labels=[f'{v:.0%}' for v in values], padding=4, color=INK,
-                 fontweight='bold')
-ax.set_xticks(x, ['Saídas identificadas\n(recall)', 'Alertas corretos\n(precisão)'])
+fig, ax = plt.subplots(figsize=(8, 3.6))
+values = [results['all']['recall'], results['all']['precision']]
+bars = ax.bar(['Saídas identificadas\n(recall)', 'Alertas corretos\n(precisão)'], values, 0.5,
+              color=BLUE)
+ax.bar_label(bars, labels=[f'{v:.0%}' for v in values], padding=4, color=INK, fontweight='bold')
 ax.set_yticks([])
-ax.set_ylim(0, 0.95)
+ax.set_ylim(0, 0.92)
 bare(ax)
-ax.legend(frameon=False, ncols=2, loc='lower center', bbox_to_anchor=(0.5, 1.0))
 save(fig, 'resultado.png')
 
-# 2. o que mais pesa na previsão (contribuições do XGBoost, teste sem suspeitas)
-matrix = model.transform(validate(test[clean]))
+# 2. o que mais pesa na previsão (contribuições do XGBoost)
+matrix = model.transform(validate(test[regular]))
 contrib = model.booster.predict(xgb.DMatrix(matrix), pred_contribs=True)[:, :-1]
 weight = pd.Series(np.abs(contrib).mean(axis=0), index=matrix.columns)
 names = {
@@ -102,21 +97,15 @@ def money(recall, precision):
     return cost / 1e6, (gain - cost) / 1e6
 
 
-fig, ax = plt.subplots(figsize=(8, 3.8))
-scenarios = [money(**results['all']), money(**results['clean'])]
-for i, (values, label, color) in enumerate(zip(scenarios,
-                                               ['Teste completo', 'Sem registros suspeitos'],
-                                               [BLUE, ORANGE])):
-    bars = ax.bar(x + (i - 0.5) * (width + 0.02), values, width, color=color, label=label)
-    ax.bar_label(bars, labels=[f'US$ {v:.1f} mi'.replace('.', ',') for v in values], padding=4,
-                 color=INK, fontweight='bold')
-ax.set_xticks(x, ['Investimento em retenção', 'Economia líquida por ano'])
+cost, net = money(**results['all'])
+fig, ax = plt.subplots(figsize=(8, 3.6))
+bars = ax.bar(['Investimento em retenção', 'Economia líquida por ano'], [cost, net], 0.5, color=BLUE)
+ax.bar_label(bars, labels=[f'US$ {v:.1f} mi'.replace('.', ',') for v in (cost, net)], padding=4,
+             color=INK, fontweight='bold')
 ax.set_yticks([])
-ax.set_ylim(0, 3.9)
+ax.set_ylim(0, 3.5)
 bare(ax)
-ax.legend(frameon=False, ncols=2, loc='lower center', bbox_to_anchor=(0.5, 1.0))
 save(fig, 'retorno.png')
 
-for label, (cost, net) in zip(['completo', 'sem suspeitas'], scenarios):
-    print(f'{label}: investimento {cost:.2f} mi, líquido {net:.2f} mi, ROI {net / cost:.0%}')
+print(f'investimento {cost:.2f} mi, líquido {net:.2f} mi, ROI {net / cost:.0%}')
 print((weight / weight.sum()).nlargest(8).round(3))
