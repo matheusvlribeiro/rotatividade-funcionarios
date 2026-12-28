@@ -47,39 +47,24 @@ Peso de cada variável nas previsões do modelo. Indica associação, não causa
 
 ## Como foi feito
 
-Entendimento do negócio → qualidade dos dados → criação e seleção de variáveis → comparação de
-quatro algoritmos → ajuste de hiperparâmetros → escolha do limite de decisão pelo retorno → teste →
-aplicação web.
+O projeto foi dividido em etapas. Clique em cada uma para ver o que foi feito, o relatório e o notebook.
 
-<details>
-<summary><b>Relatórios e notebooks de cada etapa</b></summary>
+| Passo | Etapa | Em resumo |
+|:---:|---|---|
+| 00 | [Introdução](00_Introducao/README.md) | O problema de RH e o que seria entregue |
+| 01 | [Planejamento (CRISP-DM)](01_CRISP/README.md) | Problema de negócio e plano da solução |
+| 02 | [Retorno financeiro](02_ROI/README.md) | Quanto as saídas custam e quando o modelo se paga |
+| 03 | [Qualidade dos dados](03_Qualidade_dos_Dados/README.md) | Conhecer a base e separar o teste |
+| 04 | [Criação de variáveis](04_Engenharia_de_Features/README.md) | Hipóteses sobre o que leva alguém a sair |
+| 05 | [Análise exploratória](05_Analise_Exploratoria/README.md) | O quanto cada variável separa quem sai de quem fica |
+| 06 | [Seleção de variáveis](06_Selecao_de_Features/README.md) | Ficar só com o que ajuda o modelo |
+| 07 | [Preparação dos dados](07_Preparacao_dos_Dados/README.md) | Escalas, categorias e separação da validação |
+| 08 | [Modelagem](08_Modelos_de_ML/README.md) | Comparação de quatro algoritmos |
+| 09 | [Ajuste fino](09_Fine_Tuning/README.md) | Busca dos melhores hiperparâmetros |
+| 10 | [Resultado final](10_Desempenho_Tecnico/README.md) | Limite de decisão, teste e retorno |
 
-| Arquivo | O que tem |
-|---|---|
-| [Introdução](00_Introducao/Introducao.pdf) | O problema, as etapas e a entrega do projeto |
-| [CRISP-DM](01_CRISP/CRISP-DM.pdf) | O método, o problema de negócio e o planejamento da solução |
-| [ROI](02_ROI/ROI.pdf) | Métricas de classificação, limiar de decisão e retorno financeiro |
-| [Qualidade dos dados](03_Qualidade_dos_Dados/Qualidade-dos-Dados.pdf) | Tipos, separação dos dados, estatística descritiva, distribuições e variáveis promissoras |
-| [Engenharia de features](04_Engenharia_de_Features/Engenharia-de-Features.pdf) | Mapa mental, hipóteses, variáveis criadas e cuidados antes de modelar |
-| [Análise exploratória](05_Analise_Exploratoria/Analise-Exploratoria.pdf) | Separabilidade, análises bivariada e multivariada e candidatas para a seleção |
-| [Seleção de features](06_Selecao_de_Features/Selecao-de-Features.pdf) | Filtros, Boruta e as 24 variáveis que seguem para a preparação |
-| [Preparação dos dados](07_Preparacao_dos_Dados/Preparacao-dos-Dados.pdf) | Separação da validação, outliers, normalidade, scalers e encoders |
-| [Modelos de machine learning](08_Modelos_de_ML/Modelos-de-ML.pdf) | Métricas, os algoritmos explicados com figuras e a escolha do XGBoost |
-| [Ajuste fino](09_Fine_Tuning/Ajuste-Fino.pdf) | Cross-validation, busca de hiperparâmetros e XGBoost x Random Forest |
-| [Desempenho do modelo](10_Desempenho_Tecnico/Desempenho-do-Modelo.pdf) | Limite de decisão, curvas ROC e precisão x recall, resultado no teste |
-| [Aplicação web](aplicacao/app.py) | Página em Streamlit, com o modelo salvo em JSON e a mesma preparação do notebook |
-| [Notebook principal](scripts/analise-rotatividade.ipynb) | A análise completa, atualizada a cada etapa |
-| [Notebook: baseline e ROI](scripts/00-baseline.ipynb) | Versão com o custo das saídas e os cenários de retorno |
-| [Notebook: qualidade dos dados](scripts/03-data_quality.ipynb) | Versão até a análise de qualidade e a estatística descritiva |
-| [Notebook: engenharia de features](scripts/04-feature_engineering.ipynb) | Versão até a criação das novas variáveis |
-| [Notebook: análise exploratória](scripts/05-exploratory_data_analysis.ipynb) | Versão até a análise univariada, bivariada e multivariada |
-| [Notebook: seleção de features](scripts/06-feature_selection.ipynb) | Versão até os filtros, o Boruta e a lista final de variáveis |
-| [Notebook: preparação dos dados](scripts/07-data_preparation.ipynb) | Versão até a normalização e a codificação das categóricas |
-| [Notebook: modelos de ML](scripts/08-machine_learning.ipynb) | Versão até a comparação dos modelos e a escolha |
-| [Notebook: ajuste fino](scripts/09-fine_tuning.ipynb) | Versão até a busca de hiperparâmetros |
-| [Notebook: desempenho](scripts/10-model_performance.ipynb) | Versão completa, com o limite de decisão e o teste |
-
-</details>
+Depois do resultado final, o modelo virou uma [aplicação web](https://rotatividade-funcionarios-matheusvlribeiro.streamlit.app/)
+([código](aplicacao/app.py)). A análise completa está no [notebook principal](scripts/analise-rotatividade.ipynb).
 
 <details>
 <summary><b>Como reproduzir</b></summary>
